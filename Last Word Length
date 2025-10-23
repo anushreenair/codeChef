@@ -1,0 +1,40 @@
+
+
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef {
+    public static void main (String[] args) throws java.lang.Exception {
+        // Create a Scanner object to take input from the user
+        Scanner sc = new Scanner(System.in);
+
+        // Read the entire input line (may include spaces)
+        String s = sc.nextLine();
+
+        // Variable to store the length of the last word
+        int length = 0;
+
+        // Start from the end of the string (last character)
+        int i = s.length() - 1;
+
+        // Step 1: Skip all the spaces at the end of the string
+        // Example: "Hello World   " -> skip the last 3 spaces
+        while (i >= 0 && s.charAt(i) == ' ') {
+            i--; // move left until you find a non-space character
+        }
+
+        // Step 2: Count the characters of the last word
+        // Keep moving left until you find a space or reach the start of the string
+        while (i >= 0 && s.charAt(i) != ' ') {
+            length++; // count each character of the last word
+            i--; // move one step left
+        }
+
+        // Step 3: Print the length of the last word
+        System.out.println(length);
+
+        // Close the scanner to prevent memory leaks
+        sc.close();
+    }
+}
